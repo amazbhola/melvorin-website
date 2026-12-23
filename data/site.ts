@@ -1,14 +1,15 @@
 // ───────────────────────────────────────────────────────────────
 //  MELVORIN INDUSTRIES — single source of truth for site content.
-//  Everything on the website is rendered from this file so that a CMS
-//  (Sanity / Payload / Strapi) can replace it later without touching pages.
+//  Everything on the website is rendered from this file; the admin panel
+//  stores overrides/additions in the database and merges them at runtime.
 // ───────────────────────────────────────────────────────────────
 
 export const company = {
   name: "MELVORIN INDUSTRIES",
   brand: "MELVORIN",
-  tagline: "Engineering Solutions. Building Tomorrow.",
+  tagline: "Driven by Innovation. Built for Progress.",
   slogan: "Driven by Innovation. Built for Progress.",
+  established: "2026",
   domain: "melvorin.com",
   url: "https://www.melvorin.com",
   phone: "+880 1775-036334",
@@ -23,6 +24,7 @@ export const company = {
     export: "export@melvorin.com",
     procurement: "procurement@melvorin.com",
   },
+  headquarters: "Dhaka, Bangladesh",
   address: "Mirer Bazar, Gazipur, Bangladesh",
   addressLines: ["Mirer Bazar", "Gazipur", "Bangladesh"],
   hours: "Sat – Thu · 9:00 AM – 6:00 PM (BST)",
@@ -31,107 +33,149 @@ export const company = {
     facebook: "https://www.facebook.com/melvorin",
   },
 };
+export type Company = typeof company;
 
 export const nav = [
-  { label: "About Us", href: "/about" },
-  { label: "Divisions", href: "/divisions" },
-  { label: "Products", href: "/products" },
-  { label: "Industries", href: "/industries" },
-  { label: "Research & Innovation", href: "/research-innovation" },
-  { label: "Quality", href: "/quality-sustainability" },
-  { label: "Resources", href: "/resources" },
-  { label: "Contact", href: "/contact" },
+  { label: "Home", short: "Home", href: "/" },
+  { label: "About Melvorin", short: "About", href: "/about" },
+  { label: "Our Business", short: "Our Business", href: "/divisions", dropdown: true },
+  { label: "Products & Solutions", short: "Products", href: "/products" },
+  { label: "Industries We Serve", short: "Industries", href: "/industries" },
+  { label: "Research & Development", short: "R&D", href: "/research-development" },
+  { label: "Manufacturing & Quality", short: "Manufacturing & Quality", href: "/manufacturing-quality" },
+  { label: "Sustainability", short: "Sustainability", href: "/sustainability" },
+  { label: "Career", short: "Career", href: "/career" },
+  { label: "Contact Us", short: "Contact", href: "/contact" },
 ];
 
 // ───────── Divisions ─────────
+export type DivisionStatus = "Initial Operational Business" | "Planned Business Expansion" | "Long-Term Business Development" | "Future Expansion";
+export type DivisionIcon = "flask" | "building" | "drop" | "bottle" | "sparkles" | "wrench" | "factory" | "compass";
 export type Division = {
   slug: string;
+  no: string;
   name: string;
+  short: string;
   series: string;
-  status: "Initial Business Focus" | "Planned Expansion" | "Future Division" | "Planned Development";
-  active: boolean;
-  icon: "flask" | "building" | "cog" | "drop" | "factory" | "wrench";
+  status: DivisionStatus;
+  active: boolean; // operational
+  visible?: boolean; // shown on the live website (admin controlled)
+  icon: DivisionIcon;
+  image?: string;
   summary: string;
   detail: string;
   applications: string[];
+  categories: { title: string; items: string[] }[];
+  audience: string[];
+  custom?: boolean;
 };
 
 export const divisions: Division[] = [
   {
-    slug: "textile-chemicals",
-    name: "Textile Chemicals",
-    series: "100 Series",
-    status: "Initial Business Focus",
-    active: true,
-    icon: "flask",
-    summary:
-      "Textile auxiliaries, enzymes, softeners and selected raw materials for fabric preparation, dyeing, washing and finishing.",
+    slug: "textile-chemicals", no: "01", name: "Textile Chemicals", short: "Textile Chemicals", series: "Division 01",
+    status: "Initial Operational Business", active: true, icon: "flask", image: "/images/loom.jpg",
+    summary: "Our primary business and first commercial focus: textile processing chemicals and specialty textile auxiliaries.",
     detail:
-      "Our first division serves Bangladesh's textile and garment value chain with a practical portfolio of 22 textile auxiliaries across five categories, supported by 10 selected processing raw materials and hands-on technical guidance.",
-    applications: ["Knit & woven processing", "Garment washing", "Denim laundry", "Printing & finishing"],
+      "Textile Chemicals is the initial operational business of Melvorin Industries. The division develops, manufactures and supplies textile processing chemicals and specialty textile auxiliaries — today through a portfolio of 22 auxiliaries and 10 selected processing raw materials, backed by hands-on technical guidance.",
+    applications: ["Knit & woven processing", "Garment washing", "Denim processing", "Finishing"],
+    categories: [
+      { title: "Textile Pretreatment Chemicals", items: ["Wetting Agents", "Scouring Agents", "Detergent Chemicals", "Sequestering Agents", "Peroxide Stabilizers", "Enzymatic Pretreatment Solutions"] },
+      { title: "Textile Dyeing Auxiliaries", items: ["Leveling Agents", "Dispersing Agents", "Dye Fixing Agents", "Anti-Creasing Agents", "Dyeing Process Auxiliaries"] },
+      { title: "Textile Washing Chemicals", items: ["Denim Washing Chemicals", "Garment Washing Auxiliaries", "Enzyme Washing Solutions", "Anti-Back Staining Agents", "Desizing Agents", "Bleaching Auxiliaries"] },
+      { title: "Textile Finishing Chemicals", items: ["Silicone Softeners", "Hydrophilic Softeners", "Nonionic Softeners", "Hand Feel Modifiers", "Finishing Auxiliaries"] },
+      { title: "Specialty Textile Solutions", items: ["Denim Processing Solutions", "Knit Processing Chemicals", "Woven Processing Chemicals", "Garment Washing Solutions", "Customized Textile Formulations"] },
+    ],
+    audience: ["Textile Mills", "Knit Dyeing Industries", "Woven Dyeing Industries", "Denim Industries", "Garment Washing Factories", "Textile Processing Units"],
   },
   {
-    slug: "construction-chemicals",
-    name: "Construction Chemicals",
-    series: "200 Series",
-    status: "Planned Expansion",
-    active: false,
-    icon: "building",
-    summary: "Proposed concrete admixtures, waterproofing systems and repair products for construction and infrastructure.",
-    detail:
-      "A proposed direction subject to capability development, market validation and operational readiness. Product ranges will be introduced only once technically validated.",
-    applications: ["Concrete admixtures", "Waterproofing systems", "Repair products"],
+    slug: "construction-chemicals-admixtures", no: "02", name: "Construction Chemicals & Admixtures", short: "Construction Chemicals", series: "Division 02",
+    status: "Planned Business Expansion", active: false, icon: "building", image: "/images/construction.jpg",
+    summary: "A planned division for construction chemicals, concrete technology and building-material solutions.",
+    detail: "A planned business expansion covering concrete admixtures, construction chemicals, surface and flooring solutions and specialty construction products. Product ranges will be introduced once technically validated and commercially ready.",
+    applications: ["Concrete admixtures", "Waterproofing", "Flooring & coatings"],
+    categories: [
+      { title: "Concrete Admixtures", items: ["Concrete Plasticizers", "Superplasticizers", "Water Reducing Admixtures", "High-Range Water Reducers", "Retarding Admixtures", "Accelerating Admixtures", "Concrete Workability Enhancers"] },
+      { title: "Construction Chemicals", items: ["Waterproofing Chemicals", "Integral Waterproofing Compounds", "Concrete Curing Compounds", "Bonding Agents", "Concrete Repair Solutions", "Grouting Compounds"] },
+      { title: "Surface & Flooring Solutions", items: ["Floor Hardening Compounds", "Concrete Surface Treatments", "Industrial Flooring Solutions", "Protective Coatings"] },
+      { title: "Specialty Construction Solutions", items: ["Customized Concrete Admixtures", "Cement Additives", "Construction Process Chemicals"] },
+    ],
+    audience: ["Construction Companies", "Ready-Mix Concrete Plants", "Cement Industries", "Infrastructure Projects", "Real Estate Developers", "Civil Engineering Contractors"],
   },
   {
-    slug: "industrial-solutions",
-    name: "Industrial Solutions",
-    series: "300 Series",
-    status: "Future Division",
-    active: false,
-    icon: "wrench",
-    summary: "Proposed metal treatment, process chemicals and industrial solutions for general manufacturing.",
-    detail: "A proposed future division. Scope will be defined as the company's technical and commercial capabilities mature.",
-    applications: ["Metal treatment", "Process chemicals", "General manufacturing"],
+    slug: "water-treatment-solutions", no: "03", name: "Water Treatment Chemicals & Solutions", short: "Water Treatment", series: "Division 03",
+    status: "Planned Business Expansion", active: false, icon: "drop", image: "/images/water.jpg",
+    summary: "Planned industrial water treatment, wastewater management and specialized water treatment chemical solutions.",
+    detail: "A planned business expansion focused on boiler, cooling, RO and wastewater treatment chemistry, aligned with responsible, resource-efficient industrial operations.",
+    applications: ["Boiler & cooling water", "RO & membranes", "Wastewater"],
+    categories: [
+      { title: "Boiler Water Treatment", items: ["Oxygen Scavengers", "Scale Inhibitors", "Corrosion Inhibitors", "Boiler Treatment Compounds"] },
+      { title: "Cooling Water Treatment", items: ["Cooling Tower Chemicals", "Scale Inhibitors", "Corrosion Inhibitors", "Biocides", "Dispersants"] },
+      { title: "RO & Membrane Treatment", items: ["RO Antiscalants", "Membrane Cleaning Chemicals", "Membrane Preservation Solutions"] },
+      { title: "Wastewater Treatment", items: ["Coagulants", "Flocculants", "pH Adjustment Chemicals", "Sludge Treatment Chemicals", "Industrial Effluent Treatment Solutions"] },
+      { title: "General Water Treatment", items: ["Water Clarification Chemicals", "Industrial Water Treatment Solutions", "Customized Water Treatment Formulations"] },
+    ],
+    audience: ["Textile & Garment Factories", "Power & Utilities", "Industrial Plants", "Effluent Treatment Plants"],
   },
   {
-    slug: "water-treatment-chemicals",
-    name: "Water Treatment Chemicals",
-    series: "400 Series",
-    status: "Future Division",
-    active: false,
-    icon: "drop",
-    summary: "Proposed solutions for industrial water, cooling and effluent treatment.",
-    detail: "A proposed future division aligned with responsible industrial development and resource-efficient operations.",
-    applications: ["Industrial water", "Cooling systems", "Effluent treatment"],
+    slug: "toiletries-personal-care", no: "04", name: "Toiletries & Personal Care", short: "Personal Care", series: "Division 04",
+    status: "Planned Business Expansion", active: false, icon: "bottle", image: "/images/personal-care.jpg",
+    summary: "Planned formulation, development, manufacturing and supply of personal care and daily-use products.",
+    detail: "A planned business expansion supporting both branded product presentation and future private-label manufacturing opportunities across personal hygiene and household care.",
+    applications: ["Hand wash & liquid soap", "Hair care", "Private label"],
+    categories: [{ title: "Potential product categories", items: ["Hand Wash", "Liquid Soap", "Body Wash", "Shampoo", "Hair Care Products", "Personal Hygiene Products", "Household Cleaning Products", "Customized Personal Care Formulations"] }],
+    audience: ["Retail & Distribution", "Private-Label Partners", "Institutional Buyers", "Hospitality"],
   },
   {
-    slug: "manufacturing-production",
-    name: "Manufacturing & Production",
-    series: "500 Series",
-    status: "Planned Development",
-    active: false,
-    icon: "factory",
-    summary: "Planned production facilities for future chemical product ranges, developed in validated phases.",
-    detail:
-      "Manufacturing infrastructure and capacity are strategic development plans, not claims of current operating capacity.",
-    applications: ["Pilot production", "Scale-up", "Process & quality integration"],
+    slug: "cosmetics-beauty-care", no: "05", name: "Cosmetics & Beauty Care", short: "Cosmetics & Beauty", series: "Division 05",
+    status: "Planned Business Expansion", active: false, icon: "sparkles", image: "/images/cosmetics.jpg",
+    summary: "Planned cosmetic product development, formulation and manufacturing.",
+    detail: "A planned business expansion covering skin care, beauty care and specialized cosmetic formulations. Future development may include contract manufacturing and private-label solutions.",
+    applications: ["Skin care", "Beauty care", "Contract manufacturing"],
+    categories: [{ title: "Potential product categories", items: ["Skin Care Products", "Face Wash", "Moisturizing Creams", "Body Lotions", "Hair Care Solutions", "Beauty Care Products", "Specialized Cosmetic Formulations"] }],
+    audience: ["Beauty Brands", "Private-Label Partners", "Retail & Distribution"],
   },
   {
-    slug: "engineering-technical-solutions",
-    name: "Engineering & Technical Solutions",
-    series: "600 Series",
-    status: "Future Division",
-    active: false,
-    icon: "cog",
-    summary: "A proposed engineering and technical solutions platform supporting industrial customers.",
-    detail: "A proposed future direction, to be developed alongside the company's growing technical expertise.",
-    applications: ["Technical consulting", "Process support", "Application engineering"],
+    slug: "industrial-chemicals-specialty-solutions", no: "06", name: "Industrial Chemicals & Specialty Solutions", short: "Industrial Chemicals", series: "Division 06",
+    status: "Planned Business Expansion", active: false, icon: "wrench", image: "/images/lab-flask.jpg",
+    summary: "Planned specialty chemicals, industrial process chemicals and customized chemical formulations.",
+    detail: "A planned, flexible division designed to accommodate new industrial chemical product categories as the business develops.",
+    applications: ["Process chemicals", "Industrial cleaning", "Custom formulation"],
+    categories: [{ title: "Potential business areas", items: ["Specialty Industrial Chemicals", "Industrial Cleaning Solutions", "Process Chemicals", "Chemical Formulation Development", "Industrial Additives", "Customized Chemical Manufacturing", "Specialty Chemical Distribution"] }],
+    audience: ["General Manufacturing", "Industrial Processing Units", "Distributors"],
+  },
+  {
+    slug: "manufacturing-industrial-solutions", no: "07", name: "Manufacturing & Industrial Solutions", short: "Manufacturing Solutions", series: "Division 07",
+    status: "Long-Term Business Development", active: false, icon: "factory", image: "/images/lab-tubes.jpg",
+    summary: "Melvorin's long-term ambition to build manufacturing capabilities across different sectors.",
+    detail: "This division represents the broader manufacturing and industrial development capabilities Melvorin Industries intends to build over time. Manufacturing infrastructure and capacity are strategic development plans, not claims of current operating capacity.",
+    applications: ["Contract manufacturing", "Private label", "Process development"],
+    categories: [{ title: "Potential activities", items: ["Contract Manufacturing", "Private Label Manufacturing", "Customized Product Manufacturing", "Industrial Product Development", "Manufacturing Consultancy", "Production Process Development", "Technical & Engineering Support", "Industrial Equipment and Accessories"] }],
+    audience: ["Brand Owners", "Industrial Customers", "Business Partners"],
+  },
+  {
+    slug: "future-industrial-ventures", no: "08", name: "Future Industrial Ventures", short: "Future Ventures", series: "Division 08",
+    status: "Future Expansion", active: false, icon: "compass", image: "/images/spools.jpg",
+    summary: "Possible future entry into additional manufacturing and industrial sectors.",
+    detail: "Melvorin Industries may gradually enter additional manufacturing and industrial sectors. These are future opportunities only and are not currently operational businesses.",
+    applications: ["Powder coating", "Plastic recycling", "Industrial components"],
+    categories: [{ title: "Potential opportunities", items: ["Powder Coating Manufacturing", "Plastic Recycling & Processing", "Industrial Accessories Manufacturing", "New Specialty Manufacturing Units", "Industrial Components", "Other Diversified Manufacturing Activities"] }],
+    audience: ["Future Partners", "Investors & Collaborators"],
   },
 ];
+
+// Old URLs → new URLs (kept alive via next.config redirects)
+export const divisionRedirects: Record<string, string> = {
+  "construction-chemicals": "construction-chemicals-admixtures",
+  "water-treatment-chemicals": "water-treatment-solutions",
+  "industrial-solutions": "industrial-chemicals-specialty-solutions",
+  "manufacturing-production": "manufacturing-industrial-solutions",
+  "engineering-technical-solutions": "future-industrial-ventures",
+};
 
 // ───────── Product categories ─────────
 export type Category = {
   slug: string;
+  division?: string;
   name: string;
   prefix: string;
   tone: "blue" | "cyan" | "teal" | "green" | "indigo" | "slate";
@@ -161,6 +205,7 @@ export type Product = {
   features: string[];
   // optional, editable from the admin panel
   hidden?: boolean;
+  imageUrl?: string;
   availability?: string;
   dosage?: string;
   packaging?: string;
@@ -316,43 +361,26 @@ export type Industry = {
 };
 
 export const industries: Industry[] = [
-  {
-    slug: "textile-garments",
-    name: "Textile & Garments",
-    active: true,
-    blurb: "Fabric preparation, wet processing and garment manufacturing.",
-    detail:
-      "From desizing and scouring to bleaching, dyeing and finishing — chemistry that supports consistent processing across Bangladesh's textile and garment manufacturing sector.",
-    image: "/images/loom.jpg",
-  },
-  {
-    slug: "denim-laundry",
-    name: "Denim & Laundry",
-    active: true,
-    blurb: "Denim wash-down, garment laundry and finishing.",
-    detail:
-      "Enzymes, neutralizers, anti-back-staining and post-treatment products for denim abrasion effects, wash-down and laundry clean-up.",
-    image: "/images/denim.jpg",
-  },
-  {
-    slug: "printing-finishing",
-    name: "Printing & Finishing",
-    active: true,
-    blurb: "Textile printing, specialty effects and finishing.",
-    detail: "Softeners and silicone emulsions that support handle, smoothness and finishing performance.",
-    image: "/images/yarns.jpg",
-  },
-  {
-    slug: "knit-woven",
-    name: "Knit & Woven Processing",
-    active: true,
-    blurb: "Knit and woven fabric preparation and processing.",
-    detail: "Pre-treatment, dyeing and after-treatment auxiliaries for knit and woven fabric preparation.",
-    image: "/images/lab-beakers.jpg",
-  },
-  { slug: "construction", name: "Construction & Infrastructure", active: false, blurb: "Proposed — concrete, waterproofing and repair.", detail: "A future direction under the Construction Chemicals division." },
-  { slug: "water", name: "Industrial Water Treatment", active: false, blurb: "Proposed — industrial, cooling and effluent water.", detail: "A future direction under the Water Treatment Chemicals division." },
-  { slug: "metal", name: "Metal & Surface Treatment", active: false, blurb: "Proposed — metal treatment and process chemicals.", detail: "A future direction under the Industrial Solutions division." },
+  { slug: "textile-garments", name: "Textile & Garments", active: true, blurb: "Fabric preparation, wet processing and garment manufacturing.",
+    detail: "From desizing and scouring to bleaching, dyeing and finishing — chemistry that supports consistent processing across Bangladesh's textile and garment manufacturing sector.", image: "/images/loom.jpg" },
+  { slug: "denim-laundry", name: "Denim & Garment Washing", active: true, blurb: "Denim wash-down, garment laundry and finishing.",
+    detail: "Enzymes, neutralizers, anti-back-staining and post-treatment products for denim abrasion effects, wash-down and laundry clean-up.", image: "/images/denim.jpg" },
+  { slug: "knit-woven", name: "Knit & Woven Processing", active: true, blurb: "Knit and woven fabric preparation and processing.",
+    detail: "Pre-treatment, dyeing and after-treatment auxiliaries for knit and woven fabric preparation.", image: "/images/lab-beakers.jpg" },
+  { slug: "printing-finishing", name: "Printing & Finishing", active: true, blurb: "Textile printing, specialty effects and finishing.",
+    detail: "Softeners and silicone emulsions that support handle, smoothness and finishing performance.", image: "/images/yarns.jpg" },
+  { slug: "construction-infrastructure", name: "Construction & Infrastructure", active: false, blurb: "Planned — concrete, waterproofing and repair.",
+    detail: "A planned direction under the Construction Chemicals & Admixtures division.", image: "/images/construction.jpg" },
+  { slug: "ready-mix-concrete", name: "Ready-Mix Concrete", active: false, blurb: "Planned — admixtures for ready-mix plants.",
+    detail: "A planned direction for concrete admixtures supplied to ready-mix concrete producers.", image: "/images/construction.jpg" },
+  { slug: "water-treatment-utilities", name: "Water Treatment & Utilities", active: false, blurb: "Planned — boiler, cooling, RO and effluent treatment.",
+    detail: "A planned direction under the Water Treatment Chemicals & Solutions division.", image: "/images/water.jpg" },
+  { slug: "personal-care-cosmetics", name: "Personal Care & Cosmetics", active: false, blurb: "Planned — personal care, beauty and household products.",
+    detail: "A planned direction under the Toiletries & Personal Care and Cosmetics & Beauty Care divisions.", image: "/images/cosmetics.jpg" },
+  { slug: "general-manufacturing", name: "General Manufacturing", active: false, blurb: "Planned — process chemicals for manufacturers.",
+    detail: "A planned direction for industrial and specialty chemical solutions supporting general manufacturing.", image: "/images/lab-flask.jpg" },
+  { slug: "industrial-processing", name: "Industrial Processing", active: false, blurb: "Planned — specialty solutions for industrial processing.",
+    detail: "A planned direction for process chemicals, additives and customized formulations for industrial processing units.", image: "/images/lab-tubes.jpg" },
 ];
 
 export const getIndustry = (slug: string) => industries.find((i) => i.slug === slug);
@@ -384,23 +412,26 @@ export const whyUs = [
 ];
 
 export const research = [
-  { title: "Formulation Development", text: "Product concepts, raw-material screening and formulation evaluation." },
-  { title: "Application Testing", text: "Laboratory assessment and process suitability testing." },
-  { title: "Performance Evaluation", text: "Review against target performance and customer requirements." },
-  { title: "Customer Trials & Support", text: "Trial planning, technical follow-up and continuous improvement." },
-  { title: "Customer-Specific Solutions", text: "Tailored products for specific substrates and process conditions." },
-  { title: "Technical Problem Solving", text: "Structured review of process issues and performance." },
+  { title: "Chemical Formulation Development", text: "Product concepts, formulation design and evaluation for defined performance targets." },
+  { title: "Laboratory Research", text: "Bench-scale research and experimentation supporting new and improved products." },
+  { title: "Product Innovation", text: "Continuous improvement of existing products and development of new solutions." },
+  { title: "Raw Material Evaluation", text: "Screening and assessment of raw materials for quality, performance and consistency." },
+  { title: "Application Testing", text: "Laboratory assessment and process-suitability testing under realistic conditions." },
+  { title: "Quality Testing", text: "Verification of finished products against target parameters and customer requirements." },
+  { title: "Customized Formulation Development", text: "Tailored products for specific substrates, processes and customer needs." },
+  { title: "Process Optimization", text: "Structured review of processes to improve efficiency, consistency and results." },
 ];
 
 export const quality = [
-  { title: "Raw-Material Quality Control", text: "Incoming materials are checked before they enter any formulation." },
+  { title: "Manufacturing Facilities", text: "Planned facilities developed in validated phases — presented as existing only once verified and operational." },
+  { title: "Production Capabilities", text: "Process, equipment and capacity planning aligned with product development and business growth." },
+  { title: "Quality Control Laboratory", text: "Laboratory testing capability for raw materials, in-process samples and finished products." },
+  { title: "Raw Material Inspection", text: "Incoming materials are checked before they enter any formulation." },
   { title: "In-Process Quality Control", text: "Checks during production to keep processes on target." },
-  { title: "Finished-Product Testing", text: "Laboratory verification of finished products against target parameters." },
+  { title: "Finished Product Testing", text: "Laboratory verification of finished products against target parameters." },
   { title: "Batch Consistency", text: "Documented procedures aimed at consistent batch-to-batch performance." },
-  { title: "Product Safety & Handling", text: "Clear TDS, SDS and handling guidance supplied with each product." },
-  { title: "Responsible Chemical Handling", text: "Safe storage, transport and use guidance for every customer." },
-  { title: "Environmental Responsibility", text: "Resource-conscious choices in sourcing, packaging and operations." },
-  { title: "Sustainable Manufacturing Development", text: "Building sustainability into our planned production facilities from the outset." },
+  { title: "Packaging & Delivery", text: "Appropriate packaging, labelling and dependable delivery with clear handling guidance." },
+  { title: "Quality Documentation", text: "TDS, SDS, batch records and quality documentation supplied and maintained for customers." },
 ];
 
 export const manufacturingPhases = [
@@ -410,6 +441,51 @@ export const manufacturingPhases = [
   { n: "04", title: "Future Production Facilities", text: "Capacity development aligned with business growth." },
 ];
 
+export const philosophy = [
+  { title: "Innovation first", text: "We invest in understanding the process behind every product, so improvements are practical and measurable." },
+  { title: "Trust through delivery", text: "We would rather earn trust step by step than promise what we have not yet delivered." },
+  { title: "Long-term partnerships", text: "Customers, suppliers and partners are collaborators in a shared, multi-decade journey." },
+  { title: "Responsible growth", text: "Quality, safety and sustainability are built into how we choose, make and deliver products." },
+];
+
+export const strategy = [
+  { n: "01", title: "Establish", text: "Build a trusted Textile Chemicals business with a practical portfolio and strong technical support." },
+  { n: "02", title: "Strengthen", text: "Develop formulation, laboratory and quality capabilities, and grow the customer base." },
+  { n: "03", title: "Manufacture", text: "Plan and validate own manufacturing capacity in measured phases." },
+  { n: "04", title: "Diversify", text: "Introduce new divisions as capability, validation and market readiness allow — under one master brand." },
+];
+
+export const globalVision = {
+  title: "From Bangladesh to international markets.",
+  text: "Melvorin Industries is being built as an internationally oriented industrial group originating from Bangladesh — serving local manufacturers today and preparing to work with global distributors, importers, exporters and industrial partners tomorrow.",
+  points: [
+    { title: "Export-ready mindset", text: "Documentation, quality discipline and communication standards designed for international B2B buyers." },
+    { title: "Global partnerships", text: "Open to distributors, principals and technology collaborators who share our standards." },
+    { title: "Language-ready platform", text: "An English-first website architecture prepared for additional languages, starting with Bangla." },
+  ],
+};
+
+export const sustainability = [
+  { title: "Responsible chemistry", text: "Preference for safer, resource-efficient formulations wherever performance allows." },
+  { title: "Safe handling & transport", text: "Clear TDS, SDS and handling guidance to protect people at every step." },
+  { title: "Resource efficiency", text: "Helping customers reduce water, energy and rework through process-appropriate products." },
+  { title: "Cleaner manufacturing by design", text: "Environmental and safety considerations built into our planned production facilities from the outset." },
+  { title: "People & community", text: "Fair, safe workplaces and long-term opportunity in the communities where we operate." },
+  { title: "Transparent progress", text: "We will report sustainability claims and certifications only after they are verified." },
+];
+
+export type NewsItem = { id: string; date: string; title: string; summary: string; category: string; link?: string };
+export const defaultNews: NewsItem[] = [
+  { id: "n-launch", date: "2026-12-24", title: "Melvorin Industries launches its corporate website", summary: "Our new website presents the company, the textile chemicals portfolio and the divisions we plan to build over time.", category: "Corporate" },
+];
+
+export const careerAreas = [
+  { title: "Research & Formulation", text: "Chemists and technologists developing and evaluating products." },
+  { title: "Quality & Laboratory", text: "Quality control, testing and documentation." },
+  { title: "Sales & Technical Service", text: "Customer-facing teams who help mills and laundries run better processes." },
+  { title: "Operations & Supply Chain", text: "Procurement, warehousing, logistics and future production." },
+];
+
 export const enquiryTypes = [
   { id: "rfq", label: "Request for Quotation", short: "Request a Quote", desc: "Prices, grades, quantities and delivery for products you need." },
   { id: "sample", label: "Product Sample Request", short: "Request a Sample", desc: "Samples for a representative process trial." },
@@ -417,6 +493,7 @@ export const enquiryTypes = [
   { id: "custom", label: "Customized Product Development", short: "Custom Solution", desc: "Submit a specific technical requirement for a tailored formulation." },
   { id: "distributor", label: "Distributor & Dealership", short: "Distributor Enquiry", desc: "Partner with us to distribute Melvorin products." },
   { id: "international", label: "International Business Collaboration", short: "International", desc: "Export, sourcing and global partnership enquiries." },
+  { id: "career", label: "Career / Job Application", short: "Career", desc: "Tell us about yourself and the role you are interested in. Attach your CV (PDF, max 4 MB)." },
   { id: "general", label: "General Business Enquiry", short: "General Enquiry", desc: "Anything else — we will route it to the right team." },
 ] as const;
 

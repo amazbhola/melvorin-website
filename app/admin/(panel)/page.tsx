@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { listEnquiries } from "@/lib/db";
-import { getContent, mergeProducts } from "@/lib/content";
+import { getContent, mergeDivisions, mergeProducts } from "@/lib/content";
 
 export default async function Dash() {
   const enq = await listEnquiries(200).catch(() => []);
@@ -14,7 +14,7 @@ export default async function Dash() {
         <div className="kpi"><b>{enq.filter((e) => e.status === "new").length}</b><span>New enquiries</span></div>
         <div className="kpi"><b>{enq.filter((e) => Date.parse(e.createdAt) > week).length}</b><span>Last 7 days</span></div>
         <div className="kpi"><b>{prods.filter((p) => !p.hidden).length}</b><span>Published products</span></div>
-        <div className="kpi"><b>{prods.filter((p) => p.hidden).length}</b><span>Hidden products</span></div>
+        <div className="kpi"><b>{mergeDivisions(c).length}</b><span>Visible divisions</span></div>
       </div>
       <div className="panel"><h3 style={{ marginBottom: 12 }}>Latest enquiries</h3>
         <table><thead><tr><th>Ref</th><th>Type</th><th>Company</th><th>Country</th><th>Status</th><th>Received</th></tr></thead><tbody>

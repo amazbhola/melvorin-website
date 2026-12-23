@@ -14,7 +14,8 @@ export default function EnquiryForm({ initialType = "rfq", initialProduct = "", 
   const ref = useRef<HTMLFormElement>(null);
   useEffect(() => setType(valid), [valid]);
   const meta = enquiryTypes.find((t) => t.id === type)!;
-  const showProduct = ["rfq", "sample", "technical", "distributor", "general"].includes(type);
+  const career = type === "career";
+  const showProduct = ["rfq", "sample", "technical", "distributor", "general", "career"].includes(type);
   const showVolume = ["rfq", "sample", "distributor", "international"].includes(type);
   const opts = options;
 
@@ -58,7 +59,7 @@ export default function EnquiryForm({ initialType = "rfq", initialProduct = "", 
           <div className="hp" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
           <div className="fgrid">
             <div className="field"><label htmlFor="name">Full name <i>*</i></label><input id="name" name="name" autoComplete="name" /><Err k="name" /></div>
-            <div className="field"><label htmlFor="company">Company name <i>*</i></label><input id="company" name="company" autoComplete="organization" /><Err k="company" /></div>
+            <div className="field"><label htmlFor="company">{career ? "Current organization / institute" : "Company name"} <i>*</i></label><input id="company" name="company" autoComplete="organization" /><Err k="company" /></div>
             <div className="field"><label htmlFor="designation">Designation</label><input id="designation" name="designation" autoComplete="organization-title" /></div>
             <div className="field"><label htmlFor="country">Country <i>*</i></label>
               <select id="country" name="country" defaultValue="Bangladesh">{countries.map((c) => <option key={c.name} value={c.name}>{c.name}</option>)}</select><Err k="country" /></div>
@@ -67,11 +68,11 @@ export default function EnquiryForm({ initialType = "rfq", initialProduct = "", 
               <div className="phone-row"><select name="dial" aria-label="Country code" defaultValue="+880">{[...new Set(countries.map((c) => c.dial))].map((d) => <option key={d} value={d}>{d}</option>)}</select><input id="phone" name="phone" type="tel" autoComplete="tel-national" /></div><Err k="phone" /></div>
             <div className="field"><label htmlFor="industry">Industry</label>
               <select id="industry" name="industry" defaultValue=""><option value="">Select industry</option>{["Textile & Garments", "Dyeing & Finishing", "Denim & Laundry", "Knit & Woven Processing", "Printing & Finishing", "Distributor / Trader", "Other"].map((i) => <option key={i}>{i}</option>)}</select></div>
-            {showProduct && (<div className="field"><label htmlFor="product">Required product</label><input id="product" name="product" list="plist" defaultValue={initialProduct} placeholder="Search by name or code" /><datalist id="plist">{opts.map((o) => <option key={o} value={o} />)}</datalist></div>)}
+            {showProduct && (<div className="field"><label htmlFor="product">{career ? "Position applied for" : "Required product"}</label><input id="product" name="product" list={career ? undefined : "plist"} defaultValue={initialProduct} placeholder={career ? "e.g. Chemist, Sales Executive, General application" : "Search by name or code"} /><datalist id="plist">{opts.map((o) => <option key={o} value={o} />)}</datalist></div>)}
             {showVolume && (<div className="field"><label htmlFor="volume">Estimated monthly consumption</label><input id="volume" name="volume" placeholder="e.g. 2,000 kg / month" /></div>)}
-            <div className="field full"><label htmlFor="tech">Technical requirements</label><input id="tech" name="tech" placeholder="Substrate, process, machine, target result…" /></div>
+            {!career && <div className="field full"><label htmlFor="tech">Technical requirements</label><input id="tech" name="tech" placeholder="Substrate, process, machine, target result…" /></div>}
             <div className="field full"><label htmlFor="message">Message <i>*</i></label><textarea id="message" name="message" placeholder="Tell us what you need…" /><Err k="message" /></div>
-            <div className="field full"><label htmlFor="file">Attachment (optional, max 4 MB)</label><input id="file" name="file" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg" /><Err k="file" /></div>
+            <div className="field full"><label htmlFor="file">{career ? "CV / Resume (PDF, max 4 MB)" : "Attachment (optional, max 4 MB)"}</label><input id="file" name="file" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg" /><Err k="file" /></div>
           </div>
           <div style={{ display: "flex", gap: 20, alignItems: "center", marginTop: 26, flexWrap: "wrap" }}>
             <button className="btn btn-primary" disabled={state === "sending"}>{state === "sending" ? "Sending…" : "Submit enquiry"} <Arrow /></button>

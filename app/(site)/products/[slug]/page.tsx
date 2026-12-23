@@ -4,8 +4,8 @@ import { notFound } from "next/navigation";
 import { PageHero, ProductCard, SecHead } from "@/components/Bits";
 import ProductPack from "@/components/ProductPack";
 import { Arrow, Check, Download, Mail } from "@/components/Icons";
-import { getCategory, industries, products as baseProducts } from "@/data/site";
-import { getProducts } from "@/lib/content";
+import { industries, products as baseProducts } from "@/data/site";
+import { getCategories, getDivisions, getProducts } from "@/lib/content";
 
 export const generateStaticParams = () => baseProducts.map((p) => ({ slug: p.slug }));
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -14,7 +14,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function Product({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params; const products = await getProducts();
   const p = products.find((x) => x.slug === slug); if (!p) notFound();
-  const cat = getCategory(p.category)!;
+  const cats = await getCategories();
+  const cat = cats.find((c) => c.slug === p.category) ?? { slug: p.category, name: p.category, tone: "slate" as const, prefix: "", blurb: "", division: "textile-chemicals" };
+  const div = (await getDivisions()).find((d) => d.slug === (cat.division ?? "textile-chemicals"));
   const related = products.filter((x) => x.category === p.category && x.slug !== p.slug).slice(0, 4);
   const fill = related.length < 4 ? [...related, ...products.filter((x) => x.category !== p.category && x.kind === p.kind).slice(0, 4 - related.length)] : related;
   const q = `/contact?product=${encodeURIComponent(`${p.code} — ${p.name}`)}`;
@@ -26,7 +28,7 @@ export default async function Product({ params }: { params: Promise<{ slug: stri
       <PageHero eyebrow={cat.name} title={p.name} crumbs={[["Products", "/products"], [p.code]]} />
       <section className="section tight">
         <div className="container pd">
-          <div className="pd-pic"><span className={`tag ${cat.tone} pill`}>{p.code}</span><ProductPack form={p.form} tone={cat.tone} code={p.code} name={p.name} id={`d${p.slug}`} /></div>
+          <div className="pd-pic"><span className={`tag ${cat.tone} pill`}>{p.code}</span>{p.imageUrl ? <img src={p.imageUrl} alt={p.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <ProductPack form={p.form} tone={cat.tone} code={p.code} name={p.name} id={`d${p.slug}`} />}</div>
           <div>
             <span className="code">{p.code}</span>
             <p className="lead" style={{ margin: "10px 0 0" }}>{p.summary}</p>
@@ -37,7 +39,7 @@ export default async function Product({ params }: { params: Promise<{ slug: stri
             </div>
             <table className="spec"><tbody>
               <tr><th>Product code</th><td>{p.code}</td></tr>
-              <tr><th>Business division</th><td>Textile Chemicals (100 Series)</td></tr>
+              <tr><th>Business division</th><td>{div ? `${div.name} (Division ${div.no})` : "Textile Chemicals (Division 01)"}</td></tr>
               <tr><th>Category</th><td>{cat.name}</td></tr>
               <tr><th>Typical application</th><td>{p.application}</td></tr>
               <tr><th>Suitable industries</th><td>{p.industries.map((s) => industries.find((i) => i.slug === s)?.name).filter(Boolean).join(", ")}</td></tr>
@@ -58,7 +60,7 @@ export default async function Product({ params }: { params: Promise<{ slug: stri
           </div>
         </div>
       </section>
-      <section className="section grey"><div className="container"><SecHead eyebrow="Related Products" title="You may also need" /><div className="grid g4">{fill.map((r) => (<ProductCard key={r.slug} p={r} />))}</div></div></section>
+      <section className="section grey"><div className="container"><SecHead eyebrow="Related Products" title="You may also need" /><div className="grid g4">{fill.map((r) => (<ProductCard key={r.slug} p={r} cats={cats} />))}</div></div></section>
     </>
   );
 }

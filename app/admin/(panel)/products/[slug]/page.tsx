@@ -1,13 +1,14 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { categories } from "@/data/site";
-import { loadFresh, mergeProducts } from "@/lib/content";
+import { loadFresh, mergeCategories, mergeProducts } from "@/lib/content";
 import { deleteCustomProduct, saveProduct } from "../../../actions";
 
 export default async function Edit({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const isNew = slug === "new";
-  const p = isNew ? undefined : mergeProducts(await loadFresh(), true).find((x) => x.slug === slug);
+  const fresh = await loadFresh();
+  const categories = mergeCategories(fresh);
+  const p = isNew ? undefined : mergeProducts(fresh, true).find((x) => x.slug === slug);
   if (!isNew && !p) notFound();
   const T = (name: string, label: string, v?: string, ph?: string) => (<div className="f"><label>{label}</label><input type="text" name={name} defaultValue={v ?? ""} placeholder={ph} /></div>);
   return (
@@ -20,6 +21,7 @@ export default async function Edit({ params }: { params: Promise<{ slug: string 
           <div className="f"><label>Category *</label><select name="category">{categories.map((c) => <option key={c.slug} value={c.slug}>{c.name}</option>)}</select></div>
           <div className="f"><label>Pack type</label><select name="form"><option value="can">Container</option><option value="drum">Drum</option><option value="bag">Bag</option><option value="bottle">Bottle</option></select></div></div>) : null}
         {T("name", "Product name *", p?.name)}
+        {T("imageUrl", "Product image URL (optional — replaces the generated pack-shot)", p?.imageUrl, "https://…")}
         <div className="f"><label>Overview</label><textarea name="summary" defaultValue={p?.summary} /></div>
         <div className="f"><label>Typical application</label><input type="text" name="application" defaultValue={p?.application} /></div>
         <div className="f"><label>Key features (one per line)</label><textarea name="features" defaultValue={p?.features.join("\n")} /></div>

@@ -29,7 +29,7 @@ export async function POST(req: Request) {
     const rows: [string, string][] = [
       ["Reference", reference], ["Type", type.label], ["Name", g("name")], ["Company", g("company")], ["Designation", g("designation")],
       ["Country", g("country")], ["Email", g("email")], ["Phone / WhatsApp", `${g("dial")} ${g("phone")}`], ["Industry", g("industry")],
-      ["Required product", g("product")], ["Monthly consumption", g("volume")], ["Technical requirements", g("tech")], ["Message", g("message")],
+      [type.id === "career" ? "Position applied for" : "Required product", g("product")], ["Monthly consumption", g("volume")], ["Technical requirements", g("tech")], ["Message", g("message")],
     ];
     const html = `<h2>New ${esc(type.label)} — ${reference}</h2><table cellpadding="8" style="border-collapse:collapse;font-family:Arial">${rows
       .filter(([, v]) => v.trim())

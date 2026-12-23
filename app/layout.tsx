@@ -8,13 +8,16 @@ const sora = Sora({ subsets: ["latin"], variable: "--font-sora", display: "swap"
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? company.url),
-  title: { default: "MELVORIN INDUSTRIES — Textile Chemicals & Industrial Solutions, Bangladesh", template: "%s | MELVORIN INDUSTRIES" },
-  description: "MELVORIN INDUSTRIES is an emerging diversified industrial brand from Bangladesh, beginning with textile chemicals: auxiliaries, enzymes, softeners, raw materials and technical support.",
+  title: { default: "MELVORIN INDUSTRIES — Driven by Innovation. Built for Progress.", template: "%s | MELVORIN INDUSTRIES" },
+  description: "Melvorin Industries is a diversified industrial company from Bangladesh — innovative chemical products, industrial solutions and manufacturing services, beginning with textile chemicals.",
   keywords: ["textile chemicals Bangladesh", "textile auxiliaries", "denim washing enzymes", "silicone softener", "Melvorin"],
-  openGraph: { title: "MELVORIN INDUSTRIES", description: company.tagline, type: "website", siteName: company.name },
+  openGraph: { title: "MELVORIN INDUSTRIES", description: company.tagline, type: "website", siteName: company.name, images: ["/images/lab-tubes.jpg"] },
+  icons: { apple: "/brand/apple-touch-icon.png" },
+  appleWebApp: { capable: true, title: "Melvorin", statusBarStyle: "black-translucent" },
+  formatDetection: { telephone: false },
   robots: { index: true, follow: true },
 };
-export const viewport: Viewport = { themeColor: "#071a3d", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#071a3d", width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

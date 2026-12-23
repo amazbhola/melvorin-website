@@ -15,6 +15,9 @@ export default async function Panel({ children }: { children: React.ReactNode })
         <Link href="/admin/enquiries">Enquiries</Link>
         <Link href="/admin/products">Products</Link>
         <Link href="/admin/divisions">Divisions</Link>
+        <Link href="/admin/site">Site content</Link>
+        <Link href="/admin/news">News</Link>
+        <Link href="/admin/careers">Careers</Link>
         <Link href="/admin/documents">Documents (TDS/SDS)</Link>
         <div className="sp" />
         <Link href="/" target="_blank">View website ↗</Link>

@@ -40,4 +40,13 @@ export const Linkedin = ({ className }: P) => (
 export const Facebook = ({ className }: P) => (
   <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.5V6.9c0-.8.2-1.2 1.3-1.2H17V2.1C16.6 2 15.5 2 14.3 2 11.7 2 10 3.6 10 6.4v2.1H7v3.7h3V22h4v-9.8h2.9l.5-3.7z" /></svg>
 );
-export const divisionIcon = { flask: Flask, building: Building, cog: Cog, drop: Drop, factory: Factory, wrench: Wrench } as const;
+export const Bottle = S(<><path d="M9 2h6v3H9zM8 5h8l1 4v11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V9z" /><path d="M7.5 12h9" /></>);
+export const Sparkles = S(<><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" /><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z" /></>);
+export const Compass = S(<><circle cx="12" cy="12" r="10" /><path d="m16 8-2.2 5.8L8 16l2.2-5.8z" /></>);
+export const Home = S(<><path d="M3 11 12 3l9 8" /><path d="M5 10v10h14V10" /><path d="M10 20v-6h4v6" /></>);
+export const Grid = S(<><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></>);
+export const Briefcase = S(<><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18" /></>);
+export const News = S(<><path d="M4 4h13a2 2 0 0 1 2 2v14H6a2 2 0 0 1-2-2z" /><path d="M19 8h1a1 1 0 0 1 1 1v9a2 2 0 0 1-2 2M8 8h7M8 12h7M8 16h4" /></>);
+export const Info = S(<><circle cx="12" cy="12" r="10" /><path d="M12 16v-5M12 8h.01" /></>);
+export const Chevron = S(<path d="m6 9 6 6 6-6" />);
+export const divisionIcon = { flask: Flask, building: Building, drop: Drop, bottle: Bottle, sparkles: Sparkles, wrench: Wrench, factory: Factory, compass: Compass } as const;

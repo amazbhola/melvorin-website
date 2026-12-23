@@ -1,9 +1,10 @@
 import Link from "next/link";
 import Image from "next/image";
-import { categories, company, divisions, nav } from "@/data/site";
+import { Company, nav } from "@/data/site";
 import { Facebook, Linkedin, Mail, Phone, Pin, WhatsApp } from "./Icons";
+import type { DivLink } from "./Header";
 
-export default function Footer() {
+export default function Footer({ company, divisions }: { company: Company; divisions: DivLink[] }) {
   return (
     <>
       <footer className="footer">
@@ -14,7 +15,7 @@ export default function Footer() {
                 <Image src="/brand/logo-mark-light.png" alt="" width={90} height={52} />
                 <span className="brand-text"><b>MELVORIN</b><span>INDUSTRIES</span></span>
               </Link>
-              <p className="about">{company.tagline} A diversified industrial brand from Bangladesh, beginning with textile chemicals.</p>
+              <p className="about">{company.tagline} A diversified industrial brand from Bangladesh — beginning with textile chemicals, built to grow across industries.</p>
               <div className="social">
                 <a href={company.social.linkedin} aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><Linkedin /></a>
                 <a href={company.social.facebook} aria-label="Facebook" target="_blank" rel="noopener noreferrer"><Facebook /></a>
@@ -23,19 +24,24 @@ export default function Footer() {
             </div>
             <div>
               <h5>Company</h5>
-              <ul>{nav.map((n) => (<li key={n.href}><Link href={n.href}>{n.label}</Link></li>))}</ul>
+              <ul>
+                {nav.filter((n) => !["/", "/products", "/divisions", "/contact"].includes(n.href)).map((n) => (<li key={n.href}><Link href={n.href}>{n.label}</Link></li>))}
+                <li><Link href="/news">News & Announcements</Link></li>
+                <li><Link href="/resources">Resources</Link></li>
+                <li><Link href="/contact">Contact Us</Link></li>
+              </ul>
             </div>
             <div>
-              <h5>Products & Divisions</h5>
+              <h5>Our Business</h5>
               <ul>
-                {categories.map((c) => (<li key={c.slug}><Link href={`/products?category=${c.slug}`}>{c.name}</Link></li>))}
-                <li><Link href="/divisions">All Business Divisions</Link></li>
+                {divisions.map((d) => (<li key={d.slug}><Link href={`/divisions/${d.slug}`}>{d.short}</Link></li>))}
+                <li><Link href="/products">Products & Solutions</Link></li>
               </ul>
             </div>
             <div>
               <h5>Contact</h5>
               <ul className="ci">
-                <li><Pin />{company.address}</li>
+                <li><Pin /><span>{company.address}<br /><small style={{ opacity: .7 }}>HQ: {company.headquarters}</small></span></li>
                 <li><Phone /><a href={`tel:+${company.phoneRaw}`}>{company.phone}</a></li>
                 <li><Mail /><a href={`mailto:${company.email}`}>{company.email}</a></li>
               </ul>
